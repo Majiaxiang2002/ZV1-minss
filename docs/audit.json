@@ -1,0 +1,78 @@
+{
+  "model": "Sony ZV-1 (ILCE-ZV1)",
+  "firmware": "2.01 / 29114_04.2021031701",
+  "offline_patch": {
+    "target": "/usr/lib/viewUnified2.so",
+    "stock_sha256": "6df626f5ea17970ddd48aeca52eeb924d119b22b8ed491ee643c907b033a840e",
+    "patched_sha256": "47cea9e2da31dfce7a2e0955f2dc8725df77f47f348829692f319659aea98d73",
+    "changed_bytes": 13,
+    "changed_hunks": 8,
+    "authors_final_with_ftp_icon_sha256": "6f7c719f8d3828c690843c326b564fbd33f8c95e4f624421f59f61989c54b82f",
+    "reproduced_final_with_ftp_icon_sha256": "6f7c719f8d3828c690843c326b564fbd33f8c95e4f624421f59f61989c54b82f",
+    "ftp_icon_byte": {"offset": "0x791a84", "stock": "03", "patched": "07"},
+    "elf_invariants": {
+      "size": 13572428,
+      "dynsym_unchanged": true,
+      "dynstr_unchanged": true,
+      "dynamic_unchanged": true,
+      "needed_unchanged": true,
+      "pt_load_unchanged": true,
+      "page_7_of_12_object": "0x00d0ca70",
+      "children_array_before": "0x00b90294",
+      "children_array_after": "0x00b8a89c",
+      "count_before": 5,
+      "count_after": 6,
+      "final_items": [
+        "cmnViewSettingNodeRootExposureCompensation",
+        "cmnViewSettingNodeRootISOSensitivity",
+        "cmnViewSettingNodeRootISO_Auto_Min_Shutter_Speed_Menu",
+        "cmnViewSettingNodeRootNDFilter",
+        "cmnViewSettingNodeRootMeteringMode",
+        "cmnViewSettingNodeRootFaceDetectionInMulti"
+      ]
+    }
+  },
+  "lut_compatibility": {
+    "installed_files_sha256": {
+      "libzvc_preload.so": "eab4180c6d03fd3f4be6b8e6eb4c3ad7b26f16204325fd12b68263b9548fefd2",
+      "style_menu.bin": "fb7a347ef93ada5833ec5f1bf78cad7d1137be8fd2fba845a41c08b32855f471",
+      "lut_view.bin": "deafbe7e34eab2b823ac1fd06d06c987377ffa59ee1cc4b1336c61d72aae0dd0"
+    },
+    "runtime_viewUnified2_hook_ranges": [
+      ["style_menu set_root", "0x7f4d30", 16],
+      ["style_menu enter", "0x7f572c", 8],
+      ["style_menu cave", "0xa6ea30", 12000],
+      ["lut_view action", "0x867140", 8],
+      ["lut_view exit", "0x865b88", 8],
+      ["lut_view cursor", "0x864844", 8],
+      ["lut_view settings_value", "0x7f50cc", 4],
+      ["lut_view menu_back", "0x2d2c24", 8],
+      ["menu hide", "0x7f40b2", 2],
+      ["rect1", "0x9f0cf0", 8],
+      ["rect2", "0x9f0d70", 8],
+      ["title", "0x8636b0", 4],
+      ["menu_refresh", "0x7f57f8", 8],
+      ["belt_lo", "0x843dbc", 8],
+      ["belt_hi", "0x8447ac", 8]
+    ],
+    "overlaps_with_minss_changes": [],
+    "runtime_file_hash_gate_on_viewUnified2": false,
+    "note": "Runtime guard checks original bytes at hook sites, which Min SS does not modify."
+  },
+  "wifi_5ghz_compatibility": {
+    "target": "/usr/lib/CautionConfig.so",
+    "stock_sha256": "5b0152c3c936a26b2638023916bc739e2ec54804240296fe8f16af36d22cd11a",
+    "patched_sha256": "34ff075845b6b897ed6b0af7e310d209ea7d4eb8ac9afbcedcddabd45823367f",
+    "diff_bytes": 1,
+    "diff": [{"offset": "0xcafb00", "old": "15", "new": "0b"}],
+    "dynsym_dynstr_unchanged": true,
+    "minss_symbols_exported_in_stock": true,
+    "minss_symbols_exported_in_5ghz": true
+  },
+  "arm_helpers": {
+    "minss_patch.arm_sha256": "83de87143f0d2fd74752f23eb998204a98c90e5fe20e2c55f29e33ecc903a941",
+    "minss_restore.arm_sha256": "7838f0de1ad27d220c15168dc630a3290c6d5023957ff046fedb780975f4ff03",
+    "unicorn_syscall_tests": "10/10 passed (normal, open/seek/read/wrong-old/short-write/fsync/verify error, restore normal + wrong-old)"
+  },
+  "camera_write_performed": false
+}

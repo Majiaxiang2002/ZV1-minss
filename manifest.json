@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "name": "Sony ZV-1 2.01 ISO AUTO Min. SS (13-byte viewUnified2.so patch)",
+  "scope": "Sony ZV-1 (ILCE-ZV1), firmware 2.01 / 29114_04.2021031701 only",
+  "target_path": "/usr/lib/viewUnified2.so",
+  "file_size": 13572428,
+  "hashes": {
+    "stock": "6df626f5ea17970ddd48aeca52eeb924d119b22b8ed491ee643c907b033a840e",
+    "stock_with_ftp_icon": "44e67a527157c44a71f89aa526cbe09f248e3437a7a4326e2ab2e79e627f6e96",
+    "minss_only": "47cea9e2da31dfce7a2e0955f2dc8725df77f47f348829692f319659aea98d73",
+    "minss_with_ftp_icon": "6f7c719f8d3828c690843c326b564fbd33f8c95e4f624421f59f61989c54b82f"
+  },
+  "optional_ftp_icon_byte": {
+    "offset": "0x791a84",
+    "stock": "03",
+    "patched": "07",
+    "note": "Unrelated ZAKE-Z FTP status-icon byte. The Min SS hunks do not depend on or overlap it."
+  },
+  "changed_bytes": 13,
+  "changed_hunks": 8,
+  "hunks": [
+    {
+      "offset": "0x16b2b5",
+      "old": "1303",
+      "new": "9c06",
+      "role": "array[1] relocation symbol: FlashMode -> ISOSensitivity"
+    },
+    {
+      "offset": "0x16b46d",
+      "old": "c802",
+      "new": "0606",
+      "role": "array[2] relocation symbol: FlashComp -> ISO_Auto_Min_Shutter_Speed_Menu"
+    },
+    {
+      "offset": "0x16b6fd",
+      "old": "d306",
+      "new": "9903",
+      "role": "array[3] relocation symbol: RedEyeReduction -> NDFilter"
+    },
+    {
+      "offset": "0x16c0ed",
+      "old": "ee",
+      "new": "e9",
+      "role": "array[0] relocation symbol: DriveMode -> ExposureCompensation"
+    },
+    {
+      "offset": "0x16c29d",
+      "old": "5101",
+      "new": "0b04",
+      "role": "array[4] relocation symbol: FocusMode -> MeteringMode"
+    },
+    {
+      "offset": "0x16c3e5",
+      "old": "b9",
+      "new": "63",
+      "role": "array[5] relocation symbol: AfAreaContrastdetectAF -> FaceDetectionInMulti"
+    },
+    {
+      "offset": "0x2f2a2c",
+      "old": "05",
+      "new": "06",
+      "role": "exposure page ctor child count: 5 -> 6 (write this byte last on camera)"
+    },
+    {
+      "offset": "0x2f2fdc",
+      "old": "58d8",
+      "new": "607e",
+      "role": "exposure page ctor children literal low 16 bits: 0xb90294 -> 0xb8a89c"
+    }
+  ],
+  "semantics": {
+    "exposure_page_object": "0x00d0ca70",
+    "exposure_page_ctor_call": "0x002f2a3a",
+    "page_table_entry": {
+      "address": "0x00b8f75c",
+      "index_1_based": 7,
+      "total_pages": 12,
+      "page_object": "0x00d0ca70"
+    },
+    "children_pointer_source": "0x00b90294",
+    "borrowed_array": "0x00b8a89c",
+    "original_borrowed_items": [
+      "cmnViewSettingNodeRootDriveMode",
+      "cmnViewSettingNodeRootFlashMode",
+      "cmnViewSettingNodeRootFlashComp",
+      "cmnViewSettingNodeRootRedEyeReduction",
+      "cmnViewSettingNodeRootFocusMode",
+      "cmnViewSettingNodeRootAfAreaContrastdetectAF"
+    ],
+    "final_items": [
+      "cmnViewSettingNodeRootExposureCompensation",
+      "cmnViewSettingNodeRootISOSensitivity",
+      "cmnViewSettingNodeRootISO_Auto_Min_Shutter_Speed_Menu",
+      "cmnViewSettingNodeRootNDFilter",
+      "cmnViewSettingNodeRootMeteringMode",
+      "cmnViewSettingNodeRootFaceDetectionInMulti"
+    ],
+    "final_count": 6
+  }
+}

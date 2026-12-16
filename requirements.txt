@@ -1,0 +1,10 @@
+pyusb>=1.2
+libusb-package>=1.0.26
+asn1crypto>=1.5
+axmlparserpy==0.0.4
+pycryptodomex>=3.20
+PyYAML>=6
+tlslite-ng>=0.8
+certifi
+comtypes; sys_platform == "win32"
+pywin32; sys_platform == "win32"

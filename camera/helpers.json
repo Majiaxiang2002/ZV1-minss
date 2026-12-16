@@ -1,0 +1,27 @@
+{
+  "source": "minss_write.s",
+  "assembly": "armv5te, ARM mode, raw Linux EABI syscalls, linked at 0x10000",
+  "helpers": {
+    "minss_patch.arm": {
+      "bytes": 6620,
+      "sha256": "83de87143f0d2fd74752f23eb998204a98c90e5fe20e2c55f29e33ecc903a941",
+      "purpose": "stock/FTP-icon -> Min SS (forward 8 hunks, fsync each, read-back verify)"
+    },
+    "minss_restore.arm": {
+      "bytes": 6648,
+      "sha256": "7838f0de1ad27d220c15168dc630a3290c6d5023957ff046fedb780975f4ff03",
+      "purpose": "Min SS -> stock/FTP-icon (reverse 8 hunks, fsync each, read-back verify)"
+    }
+  },
+  "exit_codes": {
+    "0": "ok",
+    "10": "open failed",
+    "11": "seek failed",
+    "12": "short read",
+    "13": "old-byte precondition mismatch (nothing written)",
+    "14": "short write",
+    "15": "fsync failed",
+    "16": "read-back verification mismatch"
+  },
+  "emulation_test": "tests/test_helpers.py (10 cases passed: normal + refusal/failure paths)"
+}
